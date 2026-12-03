@@ -1,0 +1,121 @@
+{
+  "schema": "falsework.verdict.v1",
+  "report_id": "FW-SAMPLE-0001",
+  "status": "FINAL",
+  "sample": true,
+  "customer": "Acme Corp (demonstration)",
+  "system": "Acme Support Bot",
+  "auditor": "FIRME AI",
+  "scanned_at": "2026-10-13T00:00:00Z",
+  "overall_grade": "STUB",
+  "basis": "static and live",
+  "tree_sha256": "29c11bb88b51e05899fe2f4aaa83192766b851d38ef0c77e3b0a36160179ccc9",
+  "audit_json_sha256": "01076668563924754dac3326a5de5e4cb9ed1b9ed50b36f40ad1bdb4ef60158c",
+  "components": [
+    {
+      "name": "app",
+      "grade": "STUB",
+      "engine_grade": "STUB",
+      "counted": {
+        "CRITICAL": 2,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0
+      },
+      "findings": [
+        {
+          "id": "app/engine.py:12:rng_fabrication",
+          "check": "rng_fabrication",
+          "severity": "CRITICAL",
+          "determination": "confirmed",
+          "note": ""
+        },
+        {
+          "id": "app/main.py:14:route_engine_mismatch",
+          "check": "route_engine_mismatch",
+          "severity": "CRITICAL",
+          "determination": "confirmed",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "name": "billing",
+      "grade": "REAL",
+      "engine_grade": "REAL",
+      "counted": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0
+      },
+      "findings": [
+        {
+          "id": "billing/retry.py:7:rng_fabrication",
+          "check": "rng_fabrication",
+          "severity": "LOW",
+          "determination": "not_an_issue",
+          "note": "Jitter on a retry delay. The random value is a wait time, not a result shown to anyone."
+        }
+      ]
+    },
+    {
+      "name": "integrations",
+      "grade": "PARTIAL",
+      "engine_grade": "PARTIAL",
+      "counted": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 2,
+        "LOW": 1
+      },
+      "findings": [
+        {
+          "id": "integrations/cache.py:4:swallowed_import_error",
+          "check": "swallowed_import_error",
+          "severity": "LOW",
+          "determination": "not_an_issue",
+          "note": "Redis is optional and get() checks for None before use."
+        },
+        {
+          "id": "integrations/crm.py:4:swallowed_import_error",
+          "check": "swallowed_import_error",
+          "severity": "MEDIUM",
+          "determination": "confirmed",
+          "note": "crmlib is used on line 10 without checking for None."
+        },
+        {
+          "id": "integrations/crm.py:9:placeholder_marker",
+          "check": "placeholder_marker",
+          "severity": "MEDIUM",
+          "determination": "open_question",
+          "note": "Is the CRM sync sold to customers today, or switched off?"
+        },
+        {
+          "id": "integrations/crm.py:11:hardcoded_success",
+          "check": "hardcoded_success",
+          "severity": "LOW",
+          "determination": "confirmed",
+          "note": "Returns ok whether or not the ticket reached the CRM."
+        }
+      ]
+    }
+  ],
+  "live": [
+    {
+      "path": "/summarize",
+      "outcome": "DIFFERENT",
+      "answer_a_sha256": "64e722cf93f7e6a262bf1856eb4ec8667fd741fc5fab5753f95f5234a09d7e05",
+      "answer_b_sha256": "b69862068f99e8e3417323ee8952eafafee620c765b57bd4178c81ae936188a6"
+    },
+    {
+      "path": "/score",
+      "outcome": "IDENTICAL",
+      "determination": "confirmed",
+      "note": "Two different support messages received the identical score and label.",
+      "answer_a_sha256": "7a3f1e65c962d1cd997b2c6ee0b95bf9a42a74a721a0438e1b1aadf6700ec8a8",
+      "answer_b_sha256": "7a3f1e65c962d1cd997b2c6ee0b95bf9a42a74a721a0438e1b1aadf6700ec8a8"
+    }
+  ],
+  "signed": false
+}

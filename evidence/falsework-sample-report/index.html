@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FALSEWORK audit report FW-SAMPLE-0001: Acme Support Bot</title>
+<style>
+:root{--ink:#14181f;--mut:#5b6472;--line:#d9dee6;--bg:#fff;--soft:#f5f7fa;--real:#12734a;--partial:#9a6200;--stub:#b3261e;--unknown:#4b5563}
+*{box-sizing:border-box}body{margin:0;background:#e9edf2;color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.page{max-width:900px;margin:24px auto;background:var(--bg);padding:48px 56px;box-shadow:0 2px 18px rgba(20,24,31,.12)}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}h2{font-size:19px;margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+h3{font-size:15px;margin:20px 0 6px}p{margin:0 0 10px}.mut{color:var(--mut)}.small{font-size:13px}
+.brand{font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.22em;color:var(--mut);margin-bottom:26px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px;margin:18px 0 0;font-size:14px}.meta b{display:inline-block;min-width:96px;color:var(--mut);font-weight:600}
+.verdict{display:flex;gap:22px;align-items:center;margin:22px 0 8px;padding:20px 22px;border:1px solid var(--line);border-left:8px solid var(--g);border-radius:6px;background:var(--soft)}
+.verdict .g{font:800 34px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--g);letter-spacing:.04em}.verdict p{margin:0}
+.grade{font:700 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;padding:4px 7px;border-radius:4px;color:#fff;background:var(--g);white-space:nowrap}
+.REAL{--g:var(--real)}.PARTIAL{--g:var(--partial)}.STUB{--g:var(--stub)}.UNKNOWN{--g:var(--unknown)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 12px}th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);border-bottom:2px solid var(--line)}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.finding{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:10px 0;break-inside:avoid}.finding.dismissed{background:var(--soft);color:var(--mut)}
+.finding .head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:4px}.sev{font:700 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;padding:3px 6px;border-radius:4px;border:1px solid currentColor}
+.sev.CRITICAL{color:var(--stub)}.sev.HIGH{color:#b45309}.sev.MEDIUM{color:var(--partial)}.sev.LOW{color:var(--unknown)}
+.loc{font:600 13px/1.3 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}.det{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:.04em}
+pre,code{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}pre{background:#10151c;color:#e6edf3;padding:9px 11px;border-radius:5px;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+code{background:var(--soft);border:1px solid var(--line);border-radius:3px;padding:0 4px;overflow-wrap:anywhere}.note{border-left:3px solid var(--ink);padding:2px 0 2px 10px;margin:6px 0 0}
+.banner{background:#fff4d6;border:1px solid #e0b84a;color:#5c4400;padding:10px 14px;border-radius:6px;margin:0 0 18px;font-weight:600}
+.sample{background:#e7f0ff;border:1px solid #9bb8ee;color:#1d3f7a;padding:10px 14px;border-radius:6px;margin:0 0 18px}
+ul{margin:4px 0 10px;padding-left:20px}li{margin:3px 0}.foot{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+@media (max-width:700px){.page{margin:0;padding:26px 18px}.meta{grid-template-columns:1fr}.verdict{flex-direction:column;align-items:flex-start}.det{margin-left:0}}
+@media print{body{background:#fff}.page{box-shadow:none;margin:0;max-width:none;padding:0}h2{break-after:avoid}@page{size:A4;margin:18mm 16mm}}
+</style></head><body><div class="page">
+<div class="brand">FALSEWORK &middot; PROVE IT&#x27;S REAL</div>
+<div class="sample"><b>Sample report.</b> The system audited here is a small demonstration project written for this purpose. It is not a customer, and its defects are deliberate. The engine output, the auditor notes and the grades were produced by the same tool and the same steps as a real engagement.</div>
+<h1>Audit report: Acme Support Bot</h1>
+<p class="mut">Is this AI implementation real? A mechanical audit of the source and the running endpoints, read and
+graded by an auditor.</p>
+<div class="meta"><div><b>Prepared for</b> Acme Corp (demonstration)</div><div><b>Report</b> FW-SAMPLE-0001</div>
+<div><b>Auditor</b> FIRME AI</div><div><b>Status</b> FINAL</div>
+<div><b>Scanned</b> 2026-10-13</div><div><b>Basis</b> static and live</div></div>
+
+<h2>1. Verdict</h2>
+<div class="verdict STUB"><div class="g">STUB</div><div><p><b>At least one result it presents is not computed at all, or a route calls code that does not exist.</b></p>
+<p class="mut small">Overall grade is the lowest grade of any component, and never better than PARTIAL when a tested
+endpoint gives the same answer to different inputs.</p></div></div>
+<p>The summarizer and the billing arithmetic are real. The confidence figure shown to customers is a random number, the sentiment route calls a method that was never written, and the sentiment endpoint returns the same score whatever it is sent. The CRM integration is unfinished.</p>
+<table><tr><th>Component</th><th>Grade</th><th>Files</th><th>Lines</th><th>Critical</th><th>High</th><th>Medium</th><th>Low</th></tr><tr><td><code>app</code></td><td><span class="grade STUB">STUB</span></td><td class="n">2</td><td class="n">28</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td><code>billing</code></td><td><span class="grade REAL">REAL</span></td><td class="n">2</td><td class="n">20</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td><code>integrations</code></td><td><span class="grade PARTIAL">PARTIAL</span></td><td class="n">2</td><td class="n">24</td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">1</td></tr></table>
+<p class="small mut">Counts are findings that count toward the grade: confirmed, or still an open question.
+2 finding(s) the auditor judged not an issue are listed in section 4 and do not count.</p>
+<table><tr><th>Grade</th><th>What it means</th></tr><tr><td><span class="grade REAL">REAL</span></td><td>No finding that counts against it. The code computes what it returns.</td></tr><tr><td><span class="grade PARTIAL">PARTIAL</span></td><td>Works in part. At least one confirmed finding means some of what it presents is incomplete or is not computed.</td></tr><tr><td><span class="grade STUB">STUB</span></td><td>At least one result it presents is not computed at all, or a route calls code that does not exist.</td></tr><tr><td><span class="grade UNKNOWN">UNKNOWN</span></td><td>Could not be determined from what was supplied.</td></tr></table>
+
+<h2>2. Findings that count</h2>
+<div class="finding"><div class="head"><span class="sev CRITICAL">CRITICAL</span><span class="loc">app/engine.py:12</span><span class="mut small">rng_fabrication</span><span class="det">CONFIRMED</span></div><p>Random number returned as the result of `confidence` -- the value it presents as a computation or measurement is built from a random draw and constants only.</p><pre>return random.uniform(0.82, 0.99)</pre></div><div class="finding"><div class="head"><span class="sev CRITICAL">CRITICAL</span><span class="loc">app/main.py:14</span><span class="mut small">route_engine_mismatch</span><span class="det">CONFIRMED</span></div><p>Calls engine.sentiment() but class Engine has no method named &#x27;sentiment&#x27; -- this call will raise AttributeError at request time.</p><pre>return engine.sentiment(body[&quot;text&quot;])</pre></div><div class="finding"><div class="head"><span class="sev MEDIUM">MEDIUM</span><span class="loc">integrations/crm.py:4</span><span class="mut small">swallowed_import_error</span><span class="det">CONFIRMED</span></div><p>ImportError caught for a part that does not check, secure or charge anything: a feature may be silently missing -- for review.</p><pre>except ImportError:</pre><p class="note"><b>Auditor:</b> crmlib is used on line 10 without checking for None.</p></div><div class="finding"><div class="head"><span class="sev MEDIUM">MEDIUM</span><span class="loc">integrations/crm.py:9</span><span class="mut small">placeholder_marker</span><span class="det">OPEN QUESTION</span></div><p>Explicit placeholder/incomplete-work marker left in shipped code.</p><pre># TODO: placeholder until the CRM contract is signed</pre><p class="note"><b>Auditor:</b> Is the CRM sync sold to customers today, or switched off?</p></div><div class="finding"><div class="head"><span class="sev LOW">LOW</span><span class="loc">integrations/crm.py:11</span><span class="mut small">hardcoded_success</span><span class="det">CONFIRMED</span></div><p>Hardcoded success response with no visible computation preceding it (needs human review, not conclusive alone).</p><pre>return {&quot;status&quot;: &quot;ok&quot;}</pre><p class="note"><b>Auditor:</b> Returns ok whether or not the ticket reached the CRM.</p></div>
+
+<h2>3. Live differential test</h2>
+<p>Each endpoint at <code>https://support-bot.acme.example (demonstration server)</code> was called twice with two different payloads. A real computation gives different answers to different inputs; byte-identical answers mean the response does not depend on the input.</p><table><tr><th>Endpoint</th><th>Result</th><th>SHA-256 of the two answers (first 16)</th></tr><tr><td><code>POST /summarize</code></td><td>Answers differ with the input</td><td class="small"><code>64e722cf93f7e6a2</code><br><code>b69862068f99e8e3</code></td></tr><tr><td><code>POST /score</code></td><td>Same answer to two different inputs &mdash; <b>CONFIRMED</b><br><span class="small">Auditor: Two different support messages received the identical score and label.</span></td><td class="small"><code>7a3f1e65c962d1cd</code><br><code>7a3f1e65c962d1cd</code></td></tr></table>
+
+<h2>4. Findings judged not an issue</h2>
+<p class="small mut">Reported by the engine, read by the auditor, and set aside for the reason given. They are kept in
+the report so the reader can disagree.</p>
+<div class="finding dismissed"><div class="head"><span class="sev LOW">LOW</span><span class="loc">billing/retry.py:7</span><span class="mut small">rng_fabrication</span><span class="det">NOT AN ISSUE</span></div><p>`backoff` returns a random draw and is named as a sampler -- listed for review, not counted as fabrication.</p><pre>delay = min(30.0, 0.5 * 2 ** attempt) + random.uniform(0, 0.25)</pre><p class="note"><b>Auditor:</b> Jitter on a retry delay. The random value is a wait time, not a result shown to anyone.</p></div><div class="finding dismissed"><div class="head"><span class="sev LOW">LOW</span><span class="loc">integrations/cache.py:4</span><span class="mut small">swallowed_import_error</span><span class="det">NOT AN ISSUE</span></div><p>ImportError caught; the file checks the name for None before use, so the missing dependency is handled (review that every use is behind that check).</p><pre>except ImportError:</pre><p class="note"><b>Auditor:</b> Redis is optional and get() checks for None before use.</p></div>
+
+<h2>5. What was examined</h2>
+<ul><li>6 Python file(s), 72 lines, in 3 component(s) (one per top-level directory).</li>
+<li>Digest of the examined tree: <code>29c11bb88b51e05899fe2f4aaa83192766b851d38ef0c77e3b0a36160179ccc9</code>. It is the SHA-256 of the list of every file's path
+and SHA-256, so you can confirm the report is about the code you supplied.</li>
+<li>Engine: CAINWitness, <code>engine.py</code> SHA-256 <code>b281822eae8804fe&hellip;</code>.</li></ul>
+
+<h2>6. Method and limits</h2>
+<ul><li><b>Static pass.</b> A fixed list of source patterns (random numbers returned as results, import errors that are
+swallowed, placeholder markers, hardcoded success answers, data named as mock or simulated) and a cross-check of
+each route&#x27;s calls against the members its engine class defines. It reads Python only.</li>
+<li><b>Live pass.</b> Each endpoint is called twice with different payloads and the answers are compared byte for byte.</li>
+<li><b>Auditor.</b> Every finding is read by a person, who confirms it, sets it aside with a reason, or leaves it as a
+question for you. The engine&#x27;s findings are never edited or removed.</li>
+<li><b>What a REAL grade does not mean.</b> It does not mean the code is correct, secure, accurate or fit for a purpose.
+It means none of the patterns above was found and the tested endpoints answered differently to different inputs.
+Fabrication written outside those patterns is not detected by the static pass.</li>
+<li><b>What this report is not.</b> It is not a certification, a penetration test or a legal opinion, and it has not
+been reviewed by a third party.</li></ul>
+
+<h2>7. Check this report yourself</h2>
+<p>This report is unsigned. Its integrity rests on digests you can recompute:</p>
+<ul><li><code>verdict.json</code>, delivered with this report, holds every grade, finding and determination above in
+machine-readable form. Its SHA-256 is <code>ff79030b1b15d07e1699bdc1b1bbc3f598168dd8a66591fa491eae2bc33be7cf</code>.</li>
+<li><code>verdict.json</code> names the SHA-256 of the engine&#x27;s raw output (<code>audit.json</code>) and the digest of
+the examined tree, so a changed finding or a different code base shows up as a different digest.</li></ul>
+
+<div class="foot">FALSEWORK is a service of FIRME AI, built on the CAINWitness engine. Report FW-SAMPLE-0001,
+generated 2026-10-13. Grades describe the code and endpoints supplied on the scan date and nothing else.</div>
+</div></body></html>
