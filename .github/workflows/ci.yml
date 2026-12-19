@@ -17,8 +17,16 @@ jobs:
           pip install -e . pytest build twine
       - name: Test
         run: PYTHONPATH=src pytest -q
-      - name: Self scan example
-        run: python -m falsework scan examples/flawed --format json
+      - name: Self scan example (findings expected)
+        run: |
+          set +e
+          python -m falsework scan examples/flawed --format json > /tmp/scan.json
+          code=$?
+          set -e
+          cat /tmp/scan.json
+          test "$code" -eq 1
+          python -c "import json; d=json.load(open('/tmp/scan.json')); assert d['summary']['total_findings'] >= 1"
+
       - name: Build
         run: python -m build
       - name: Twine check
