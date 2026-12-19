@@ -1,22 +1,112 @@
-# FALSEWORK — a deterministic detector for code that fakes its own success
+# FALSEWORK Open-Core
 
-**CAIN-42 is an AGI–RSI superorganism on a Byzantine trust fabric. It doesn't read prompts; it gates actions.**
-Main repo: [CAIN-42-Superorganism](https://github.com/cainstudio/CAIN-42-Superorganism) · **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL**
+**Deterministic scanner for suspicious or misleading test/validation code.**
 
-FALSEWORK detects fabrication in AI-written code: random numbers posing as results, hard-coded success claims, checks that cannot fail, unconditional verdicts. It is the deterministic **detector** at the front of PROOFLOOP and KEYSTONE, so a rule finds the defect and the model doesn't. Detection is deterministic, which is not the same as correct, and the evidence measures that gap honestly.
+FALSEWORK Open-Core scans Python test code for patterns that appear to pass without actually verifying the claimed behavior.
 
-| Evidence | Measured |
-|---|---|
-| `evidence/real-workload-sklearn-secret-scan-2026-11-29` | **240 real scikit-learn files (4.97 MB)**, each read through the production MCPGate interceptor with a single-use capability. A naive `sk-` secret rule fired **9 times, and all 9 were false positives** (CSS class names, precision 0/9). Published. |
-| `evidence/real-precision-repair-2026-11-29` | The repair, on **40 real signing keys + the same 240 real files**: naive rule precision 0.0 / recall 0.0, repaired rule **precision 1.0 / recall 1.0** (40/40 TP, 0/240 FP). |
-| `evidence/falsework-sample-report` | A signed sample verdict (demonstration customer) |
-| `evidence/falsework-evolution-2026-11-02.json` | Rule-evolution record |
+> **Provenance:** FALSEWORK Open-Core is an independently implemented open-source scanner. It is **not** the publication of FIRME AI CORPORATION's proprietary CAIN-42 implementation.
 
+## What it detects (v0.1.0, Python)
 
-## Verify, don't trust
+| Rule | What it flags | Kind |
+|---|---|---|
+| FW001 | Unconditional pass/return/empty test body | confirmed/heuristic |
+| FW002 | Tautological assertions (`assert True`, constant equality) | confirmed |
+| FW003 | Assertion-free test functions (no assert/raises) | heuristic |
+| FW004 | Assertions only on mock objects/return values | heuristic |
+| FW005 | Hardcoded variable compared to same constant it was assigned | heuristic |
 
-Everything under `evidence/` is a signed record: Ed25519 signatures, SHA-256 hashes, Merkle roots, and PBFT quorum receipts where noted. Each folder ships its own standalone verifier (`verify_*.py`), which needs only the standard library plus `pip install cryptography` and imports no CAIN code. **Pin keys from the issuer** (`https://cainstudio.online/keystone/public-key`, `/.well-known/cain-keys.json`), never from the bundle itself.
+## What it does NOT do
+- Does not execute scanned code.
+- Does not prove a test is invalid; it reports suspicious patterns with explanations.
+- Does not support languages other than Python in v0.1.0.
+- Not a replacement for code review, mutation testing, or semantic test analysis.
+- No AI/LLM detection. Deterministic static/AST heuristics only.
 
-## What this repo is not
+## Install (from source)
 
-This repo contains evidence and verifiers, not the product implementation; that remains FIRME AI CORPORATION IP. Detectors are heuristic, results come from the same team that built the products, and there has been **no third-party audit and no external reviewer yet**. Read each folder's `LIMITATIONS`/README before quoting a number.
+```bash
+git clone https://github.com/cainstudio/cain-42-falsework.git
+cd cain-42-falsework
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+```
+
+## Quick start
+
+```bash
+falsework scan ./examples/flawed --format text
+falsework scan ./examples/flawed --format json
+```
+
+Example JSON output (shape):
+
+```json
+{
+  "product": "falsework-open-core",
+  "version": "0.1.0",
+  "files_scanned": 1,
+  "findings": [
+    {
+      "rule_id": "FW001",
+      "title": "Unconditional pass test",
+      "severity": "high",
+      "confidence": "high",
+      "file": ".../test_example.py",
+      "line": 2,
+      "column": 4,
+      "evidence": "pass",
+      "explanation": "Test contains only `pass`, so it always succeeds without verifying behavior.",
+      "remediation": "Replace pass with real setup, execution, and assertions."
+    }
+  ],
+  "summary": {"total_findings": 1, "by_severity": {"high": 1, "medium": 0, "low": 0}}
+}
+```
+
+## CLI
+
+```bash
+falsework scan <path> [--format text|json] [--exclude NAME] [--max-bytes N] [--fail-on-error]
+```
+
+Exit codes:
+- `0` — scan completed, no findings
+- `1` — scan completed, findings reported
+- `2` — usage/runtime/scan error
+
+## CI usage
+
+```yaml
+- run: pip install falsework-open-core
+- run: falsework scan tests --format json --fail-on-error
+```
+
+## Security model
+
+- Default scan is local/offline and does **not** execute scanned code.
+- No network calls, no dependency installs from scanned repos.
+- Resource limits: max file size (`--max-bytes`, default 1,000,000 bytes).
+- Skips common vendor dirs (`.git`, `node_modules`, `.venv`, etc.).
+
+## Limitations
+
+- Python-only in v0.1.0 (AST-based rules for `test_*` functions).
+- Heuristic rules can produce false positives and false negatives.
+- Cannot determine semantic correctness of assertions.
+- Does not detect all fake-test patterns.
+- No third-party security audit.
+
+## Development
+
+```bash
+PYTHONPATH=src python3 -m pytest -q
+python3 -m build
+```
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
+
+Historical CAIN evidence/verifier artifacts remain in `evidence/` and are separate from this new open-core scanner implementation.
